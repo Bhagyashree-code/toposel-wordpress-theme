@@ -1,0 +1,602 @@
+/*
+Theme Name: Toposel Shop
+Theme URI: https://github.com/your-username/toposel-theme
+Author: Developer
+Author URI: #
+Description: A dynamic mobile-first e-commerce homepage theme for Toposel assignment. Built with ACF for full CMS control.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: toposel-shop
+Tags: e-commerce, mobile-first, custom-fields
+*/
+
+/* =========================================================
+   CSS CUSTOM PROPERTIES
+   ========================================================= */
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e8e8e8;
+  --color-gray-400: #aaaaaa;
+  --color-gray-600: #666666;
+  --color-gray-800: #333333;
+  --color-accent: #ff4444;
+  --color-sale-red: #e53e3e;
+  --color-star: #f6c90e;
+
+  --font-primary: 'Barlow', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --mobile-max: 390px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* =========================================================
+   MOBILE WRAPPER  — centers the 390px column on desktop
+   ========================================================= */
+.ts-mobile-wrapper {
+  max-width: var(--mobile-max);
+  margin: 0 auto;
+  background: var(--color-white);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   1. ANNOUNCEMENT BAR
+   ========================================================= */
+.ts-announcement-bar {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  text-align: center;
+  padding: 8px 16px;
+  width: 100%;
+}
+
+.ts-announcement-bar__text {
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.ts-announcement-bar__text a {
+  color: var(--color-white);
+  text-decoration: underline;
+  font-weight: var(--font-weight-bold);
+  transition: opacity var(--transition-fast);
+}
+
+.ts-announcement-bar__text a:hover {
+  opacity: 0.75;
+}
+
+/* =========================================================
+   2. HEADER
+   ========================================================= */
+.ts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background-color: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.ts-header__menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+.ts-header__menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-black);
+  border-radius: 2px;
+  transition: transform var(--transition-base);
+}
+
+.ts-header__logo {
+  font-size: 20px;
+  font-weight: var(--font-weight-black);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.ts-header__logo img {
+  height: 28px;
+  width: auto;
+}
+
+.ts-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ts-header__actions a {
+  display: flex;
+  align-items: center;
+  color: var(--color-black);
+  transition: opacity var(--transition-fast);
+}
+
+.ts-header__actions a:hover {
+  opacity: 0.6;
+}
+
+.ts-header__actions svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* =========================================================
+   3. HERO BANNER
+   ========================================================= */
+.ts-hero {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.ts-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ts-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05) 0%,
+    rgba(0,0,0,0.55) 100%
+  );
+}
+
+.ts-hero__stats {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.ts-hero__stat {
+  background: rgba(255,255,255,0.92);
+  padding: 5px 10px;
+  border-radius: var(--border-radius-sm);
+  display: inline-block;
+  align-self: flex-end;
+}
+
+.ts-hero__stat-number {
+  font-size: 13px;
+  font-weight: var(--font-weight-black);
+  color: var(--color-black);
+  display: block;
+  line-height: 1.1;
+}
+
+.ts-hero__stat-label {
+  font-size: 9px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ts-hero__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 16px;
+  color: var(--color-white);
+}
+
+.ts-hero__heading {
+  font-size: 34px;
+  font-weight: var(--font-weight-black);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.ts-hero__subheading {
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 18px;
+  max-width: 260px;
+}
+
+.ts-hero__btn {
+  display: inline-block;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 13px 32px;
+  border-radius: 40px;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  border: 2px solid var(--color-white);
+}
+
+.ts-hero__btn:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   4. BRAND LOGOS BAR
+   ========================================================= */
+.ts-brands {
+  background-color: var(--color-black);
+  padding: 20px 16px;
+  color: var(--color-white);
+}
+
+.ts-brands__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.ts-brands__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.ts-brands__logo {
+  max-width: 80px;
+  max-height: 28px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.ts-brands__name {
+  font-size: 14px;
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   5. NEW ARRIVALS SECTION
+   ========================================================= */
+.ts-new-arrivals {
+  padding: 28px 16px 32px;
+  background-color: var(--color-white);
+}
+
+.ts-new-arrivals__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.ts-new-arrivals__title {
+  font-size: 20px;
+  font-weight: var(--font-weight-black);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.ts-new-arrivals__view-all {
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-600);
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.ts-new-arrivals__view-all:hover {
+  color: var(--color-black);
+}
+
+/* Product Grid */
+.ts-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* Product Card */
+.ts-product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-base);
+}
+
+.ts-product-card:hover {
+  transform: translateY(-2px);
+}
+
+.ts-product-card__image-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--color-gray-100);
+  overflow: hidden;
+  border-radius: var(--border-radius-md);
+}
+
+.ts-product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.ts-product-card:hover .ts-product-card__image {
+  transform: scale(1.04);
+}
+
+.ts-product-card__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--color-sale-red);
+  color: var(--color-white);
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 3px;
+}
+
+.ts-product-card__body {
+  padding: 10px 2px 4px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ts-product-card__name {
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+  line-height: 1.3;
+}
+
+/* Star Rating */
+.ts-product-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ts-stars {
+  display: flex;
+  gap: 1px;
+}
+
+.ts-stars__star {
+  font-size: 12px;
+  color: var(--color-gray-200);
+}
+
+.ts-stars__star.filled {
+  color: var(--color-star);
+}
+
+.ts-stars__star.half {
+  position: relative;
+  color: var(--color-gray-200);
+}
+
+.ts-stars__star.half::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  overflow: hidden;
+  color: var(--color-star);
+}
+
+.ts-product-card__rating-count {
+  font-size: 10px;
+  color: var(--color-gray-600);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Price */
+.ts-product-card__price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ts-product-card__price-current {
+  font-size: 15px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-black);
+}
+
+.ts-product-card__price-original {
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-gray-400);
+  text-decoration: line-through;
+}
+
+.ts-product-card__price-badge {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  background: var(--color-sale-red);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+/* =========================================================
+   VIEW ALL BUTTON
+   ========================================================= */
+.ts-view-all-wrap {
+  padding: 8px 16px 28px;
+  text-align: center;
+}
+
+.ts-view-all-btn {
+  display: inline-block;
+  border: 1.5px solid var(--color-black);
+  color: var(--color-black);
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 40px;
+  border-radius: 40px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ts-view-all-btn:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* =========================================================
+   UTILITY & HELPERS
+   ========================================================= */
+.ts-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* =========================================================
+   ADMIN BAR OFFSET
+   ========================================================= */
+.admin-bar .ts-header {
+  top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+  .admin-bar .ts-header {
+    top: 46px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — on desktop, show as centered phone frame
+   ========================================================= */
+@media (min-width: 600px) {
+  body {
+    background: var(--color-gray-100);
+  }
+
+  .ts-mobile-wrapper {
+    box-shadow: 0 0 40px rgba(0,0,0,0.12);
+  }
+}
